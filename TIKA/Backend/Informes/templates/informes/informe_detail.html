@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>{{ informe.titulo_infor }}</h2>
+  <p><strong>Fecha de Emisión:</strong> {{ informe.fecha_emision_infor|date:"d/m/Y" }}</p>
+  <p><strong>Estado:</strong> {{ informe.estado_informe.nombre_est_inf }}</p>
+  <p><strong>Versión:</strong> {{ informe.version_actual_infor }}</p>
+  <hr>
+  <p>{{ informe.descripcion_infor }}</p>
+  
+  <!-- Here we could add more details, like the participating professionals, versions, etc. -->
+
+  <a href="{% url 'informes:informe_list' %}" class="btn btn-primary">Volver a la lista</a>
+{% endblock %}

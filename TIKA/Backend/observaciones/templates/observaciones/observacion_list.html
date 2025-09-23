@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Mis Observaciones</h2>
+  <a href="{% url 'observaciones:observacion_create' %}" class="btn btn-primary mb-3">Crear Nueva Observación</a>
+  <div class="list-group">
+    {% for observacion in observaciones %}
+      <div class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ observacion.titulo_obs|default:"Sin Título" }}</h5>
+          <small>{{ observacion.fecha_obs|date:"d/m/Y" }}</small>
+        </div>
+        <p class="mb-1">{{ observacion.contenido_obs|truncatechars:150 }}</p>
+        <small>Tipo: {{ observacion.tipo_obs|default:"N/A" }} | Pública: {{ observacion.es_publica|yesno:"Sí,No" }}</small>
+      </div>
+    {% empty %}
+      <p>No has registrado ninguna observación.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

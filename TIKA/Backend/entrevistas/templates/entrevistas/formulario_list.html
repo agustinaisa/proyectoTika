@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Entrevistas Disponibles</h2>
+  <div class="list-group">
+    {% for formulario in formularios %}
+      <a href="{% url 'entrevistas:formulario_detail' formulario.id_formulario %}" class="list-group-item list-group-item-action">
+        {{ formulario.nombre_form }} (v{{ formulario.version_form }})
+      </a>
+    {% empty %}
+      <p>No hay entrevistas disponibles en este momento.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

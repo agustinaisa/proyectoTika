@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Mis Informes</h2>
+  <div class="list-group">
+    {% for informe in informes %}
+      <a href="{% url 'informes:informe_detail' informe.pk %}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ informe.titulo_infor }}</h5>
+          <small>{{ informe.fecha_emision_infor|date:"d/m/Y" }}</small>
+        </div>
+        <p class="mb-1">{{ informe.descripcion_infor }}</p>
+        <small>Estado: {{ informe.estado_informe.nombre_est_inf }} | Versión: {{ informe.version_actual_infor }}</small>
+      </a>
+    {% empty %}
+      <p>No tienes informes disponibles en este momento.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

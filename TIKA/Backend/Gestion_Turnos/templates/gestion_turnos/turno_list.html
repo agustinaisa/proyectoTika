@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Listado de Turnos</h1>
+
+  <a href="{% url 'gestion_turnos:crear_turno' %}" class="btn btn-primary mb-3">Crear Nuevo Turno</a>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Paciente</th>
+        <th>Profesional</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for turno in turnos %}
+        <tr>
+          <td>{{ turno.fecha_turno }}</td>
+          <td>{{ turno.hora_inicio_turno }}</td>
+          <td>{{ turno.paciente }}</td>
+          <td>{{ turno.profesional }}</td>
+          <td>{{ turno.estado_turno }}</td>
+          <td>
+            <a href="{% url 'gestion_turnos:editar_turno' turno.pk %}">Editar</a> |
+            <a href="{% url 'gestion_turnos:eliminar_turno' turno.pk %}" style="color: red;">Eliminar</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">No hay turnos programados.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

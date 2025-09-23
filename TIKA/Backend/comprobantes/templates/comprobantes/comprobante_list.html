@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Mis Comprobantes</h2>
+  {% if request.user.is_authenticated and request.user.perfil_profesional %}
+    <a href="{% url 'comprobantes:comprobante_create' %}" class="btn btn-primary mb-3">Crear Nuevo Comprobante</a>
+  {% endif %}
+  <div class="list-group">
+    {% for comprobante in comprobantes %}
+      <a href="{% url 'comprobantes:comprobante_detail' comprobante.pk %}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">Comprobante #{{ comprobante.id_comprobante }} - {{ comprobante.concepto_comp|default:"Sin Concepto" }}</h5>
+          <small>{{ comprobante.fecha_emision_comp|date:"d/m/Y" }}</small>
+        </div>
+        <p class="mb-1">Paciente: {{ comprobante.paciente.user.get_full_name|default:comprobante.paciente.user.username }}</p>
+        <small>Importe: ${{ comprobante.importe_total_comp }} | Estado: {{ comprobante.estado_comp.nombre_estado_comp }}</small>
+      </a>
+    {% empty %}
+      <p>No tienes comprobantes disponibles en este momento.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

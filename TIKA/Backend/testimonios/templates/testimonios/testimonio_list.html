@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Testimonios de Familias</h2>
+  <div class="row">
+    {% for testimonio in testimonios %}
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">{{ testimonio.titulo_test }}</h5>
+            <p class="card-text">"{{ testimonio.cuerpo_test }}"</p>
+            <footer class="blockquote-footer">Familia de {{ testimonio.paciente.user.get_full_name|default:testimonio.paciente.user.username }}</footer>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay testimonios para mostrar en este momento.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# Ignore virtual environment directories
+venv/
+.venv/
+env/
+ENV/
+include/
+lib/
+scripts/
+bin/
+
+# Byte-code files
+*.pyc
+__pycache__/
+
+# IDE-specific files
+.idea/
+.vscode/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Django-specific ignores
+*.log
+*.sqlite3
+media/
+static/

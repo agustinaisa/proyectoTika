@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Control de Asistencia - {{ fecha_seleccionada|date:"d/m/Y" }}</h2>
+
+  <form method="get" class="mb-3">
+    <div class="input-group">
+      <input type="date" name="fecha" class="form-control" value="{{ fecha_seleccionada|date:"Y-m-d" }}">
+      <button type="submit" class="btn btn-primary">Ver Asistencia</button>
+    </div>
+  </form>
+
+  {% if turnos_con_form %}
+    <form method="post">
+      {% csrf_token %}
+      <ul class="list-group">
+        {% for turno, form, asistio_previamente in turnos_con_form %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <h5>{{ turno.paciente.user.get_full_name|default:turno.paciente.user.username }} - {{ turno.hora_inicio_turno|time:"H:i" }}</h5>
+              <p class="mb-0">Profesional: {{ turno.profesional.user.get_full_name|default:turno.profesional.user.username }}</p>
+              <p class="mb-0">Motivo: {{ turno.motivo_turno|default:"N/A" }}</p>
+            </div>
+            <div>
+              <input type="hidden" name="turno_id" value="{{ turno.pk }}">
+              {{ form.estado_asistencia }}
+              {{ form.observaciones_asis }}
+              <button type="submit" class="btn btn-success btn-sm mt-2">Guardar</button>
+              {% if asistio_previamente %}
+                <span class="badge bg-info text-dark ms-2">Asistencia Registrada</span>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </form>
+  {% else %}
+    <p>No hay turnos programados para la fecha seleccionada.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Detalle de Comprobante #{{ comprobante.id_comprobante }}</h2>
+  <p><strong>Paciente:</strong> {{ comprobante.paciente.user.get_full_name|default:comprobante.paciente.user.username }}</p>
+  <p><strong>Profesional:</strong> {{ comprobante.profesional.user.get_full_name|default:comprobante.profesional.user.username }}</p>
+  <p><strong>Fecha de Emisión:</strong> {{ comprobante.fecha_emision_comp|date:"d/m/Y" }}</p>
+  <p><strong>Concepto:</strong> {{ comprobante.concepto_comp }}</p>
+  <p><strong>Importe Total:</strong> ${{ comprobante.importe_total_comp }}</p>
+  <p><strong>Estado:</strong> {{ comprobante.estado_comp.nombre_estado_comp }}</p>
+  <p><strong>Tipo:</strong> {{ comprobante.tipo_comp.nombre_tipo_comp }}</p>
+  <p><strong>Cobertura:</strong> {{ comprobante.cobertura.nombre_cobertura|default:"N/A" }}</p>
+  <p><strong>Observaciones:</strong> {{ comprobante.observaciones_comp|default:"Ninguna" }}</p>
+  
+  <a href="{% url 'comprobantes:comprobante_list' %}" class="btn btn-primary">Volver a la lista</a>
+{% endblock %}
